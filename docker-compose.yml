@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  owntracks-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: owntracks-gateway
+    restart: unless-stopped
+    ports:
+      - "8083:8083"
+    volumes:
+      # Mount data directory for persistence
+      - ./data:/app/data
+      # Mount config file (optional - for easy configuration changes)
+      - ./owntracksGateway.yaml:/app/owntracksGateway.yaml:ro
+      - ./logging_config.yaml:/app/logging_config.yaml:ro
+    environment:
+      - TZ=Europe/Zurich
+    networks:
+      - owntracks-network
+    depends_on:
+      - mosquitto
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Optional: Include Mosquitto MQTT broker
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - mosquitto-data:/mosquitto/data
+      - mosquitto-logs:/mosquitto/log
+      # Uncomment below if you have custom mosquitto config
+      # - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    networks:
+      - owntracks-network
+
+networks:
+  owntracks-network:
+    driver: bridge
+
+volumes:
+  mosquitto-data:
+  mosquitto-logs:

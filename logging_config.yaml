@@ -1,0 +1,31 @@
+# Logging Configuration
+# Destination options: console, file, syslog, loki
+destination: console
+
+# Log format
+log_format: "%(asctime)s [%(levelname)s] %(module)s.%(name)s:%(lineno)d - %(message)s"
+
+# Log levels per module (default applies to all modules without specific config)
+log_levels:
+  default: INFO
+  owntrackGateway: INFO
+  DataManager: DEBUG
+  DataStore: INFO
+  httpd: INFO
+  ApiEndpoint: INFO
+  MqttWrapper: INFO
+  # Add more modules as needed
+
+# File logging settings (only used if destination is 'file')
+log_file: "application.log"
+
+# Syslog settings (only used if destination is 'syslog')
+syslog_address: "/dev/log"
+
+# Loki settings (only used if destination is 'loki')
+# loki_url: "http://localhost:3100/loki/api/v1/push"
+# loki_labels:
+#   application: owntracks-gateway
+#   environment: production
+# loki_auth: null  # Set to ["username", "password"] if needed
+# loki_version: "1"

@@ -1,0 +1,23 @@
+[Unit]
+Description=OwnTracks Gateway Service
+After=network.target mosquitto.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tgdscm41
+Group=tgdscm41
+WorkingDirectory=/opt/owntracksGw
+ExecStart=/usr/bin/python3 /opt/owntracksGw/owntracksGateway.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=owntracks-gateway
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
